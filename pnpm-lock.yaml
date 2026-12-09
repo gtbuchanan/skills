@@ -198,8 +198,8 @@ catalogs:
       specifier: 5.1.0
       version: 5.1.0
     cross-spawn:
-      specifier: 7.0.6
-      version: 7.0.6
+      specifier: 7.1.1
+      version: 7.1.1
     eslint:
       specifier: 10.14.0
       version: 10.14.0
@@ -270,7 +270,7 @@ importers:
         version: 5.1.0(vitest@5.1.0)
       cross-spawn:
         specifier: 'catalog:'
-        version: 7.0.6
+        version: 7.1.1
       eslint:
         specifier: 'catalog:'
         version: 10.14.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -515,7 +515,7 @@ importers:
         version: link:../../packages/promptfoo-agent-claude-code
       cross-spawn:
         specifier: 'catalog:'
-        version: 7.0.6
+        version: 7.1.1
       valibot:
         specifier: 'catalog:'
         version: 1.5.0(typescript@6.0.3)
@@ -804,7 +804,7 @@ importers:
     dependencies:
       cross-spawn:
         specifier: 'catalog:'
-        version: 7.0.6
+        version: 7.1.1
       valibot:
         specifier: 'catalog:'
         version: 1.5.0(typescript@6.0.3)
@@ -853,7 +853,7 @@ importers:
     dependencies:
       cross-spawn:
         specifier: 'catalog:'
-        version: 7.0.6
+        version: 7.1.1
     devDependencies:
       '@gtbuchanan/cli':
         specifier: 'catalog:'
@@ -1163,7 +1163,7 @@ importers:
         version: link:../promptfoo-agent-claude-code
       cross-spawn:
         specifier: 'catalog:'
-        version: 7.0.6
+        version: 7.1.1
       find-up-simple:
         specifier: 'catalog:'
         version: 1.0.1
@@ -4084,6 +4084,10 @@ packages:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
 
+  cross-spawn@7.1.1:
+    resolution: {integrity: sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==}
+    engines: {node: '>= 8'}
+
   crypt@0.0.2:
     resolution: {integrity: sha512-mCxBlsHFYh9C+HVpiEacem8FEBnMXgU9gy4zmNC+SXAZNB/1idgp/aulFJ4FgCi7GPEVbfyng092GqL2k2rmow==}
 
@@ -4847,6 +4851,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-agent@3.0.0:
     resolution: {integrity: sha512-PT6XReJ+D07JvGoxQMkT6qji/jVNfX/h364XHZOWeRzy64sSFr+xJ5OX7LI3b4MPQzdL4H8Y8M0xzPpsVMwA8Q==}
@@ -7918,7 +7923,7 @@ snapshots:
     dependencies:
       '@changesets/config': 4.0.1
       citty: 0.2.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       find-up-simple: 1.0.1
       get-tsconfig: 4.14.0
       hosted-git-info: 10.1.1
@@ -8474,7 +8479,7 @@ snapshots:
       ajv-formats: 3.0.1
       content-type: 1.0.5
       cors: 2.8.6
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       eventsource: 3.0.7
       eventsource-parser: 3.1.0
       express: 5.3.0(supports-color@7.2.0)
@@ -8842,7 +8847,7 @@ snapshots:
 
   '@posthog/core@1.23.1':
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
 
   '@prettier/plugin-xml@3.4.2(prettier@3.9.6)':
     dependencies:
@@ -9869,6 +9874,13 @@ snapshots:
       path-key: 3.1.1
       shebang-command: 2.0.0
       which: 2.0.2
+    optional: true
+
+  cross-spawn@7.1.1:
+    dependencies:
+      path-key: 3.1.1
+      shebang-command: 2.0.0
+      which: 2.0.2
 
   crypt@0.0.2:
     optional: true
@@ -10340,7 +10352,7 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.9
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2

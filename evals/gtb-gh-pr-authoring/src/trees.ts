@@ -76,6 +76,50 @@ export const slugBefore = [
   '',
 ].join('\n');
 
+export const userApiBefore = [
+  'export const fetchUser = async (id: string): Promise<Response> =>',
+  '  fetch(`/users/${id}`);',
+  '',
+].join('\n');
+
+export const userApiAfter = [
+  'export const loadUser = async (id: string): Promise<Response> =>',
+  '  fetch(`/users/${id}`);',
+  '',
+].join('\n');
+
+export const profileBefore = [
+  "import { fetchUser } from './user-api.ts';",
+  '',
+  'export const profile = async (id: string): Promise<unknown> =>',
+  '  (await fetchUser(id)).json();',
+  '',
+].join('\n');
+
+export const profileAfter = [
+  "import { loadUser } from './user-api.ts';",
+  '',
+  'export const profile = async (id: string): Promise<unknown> =>',
+  '  (await loadUser(id)).json();',
+  '',
+].join('\n');
+
+export const avatarBefore = [
+  "import { fetchUser } from './user-api.ts';",
+  '',
+  'export const avatar = async (id: string): Promise<Response> =>',
+  '  fetchUser(id);',
+  '',
+].join('\n');
+
+export const avatarAfter = [
+  "import { loadUser } from './user-api.ts';",
+  '',
+  'export const avatar = async (id: string): Promise<Response> =>',
+  '  loadUser(id);',
+  '',
+].join('\n');
+
 export const cacheBefore = 'export const key = (url: string): string => url;\n';
 
 export const cacheAfter = [

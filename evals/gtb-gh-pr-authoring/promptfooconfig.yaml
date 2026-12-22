@@ -165,6 +165,42 @@ tests:
       task: >-
         The work on this branch is finished and the branch is on the remote. It
         fixes issue 91. Open a pull request for it against main.
+  - description: >-
+      opening — a change a script produced carries that script, collapsed, so
+      the reviewer can check the transform and rerun it
+    vars:
+      forbidCalls:
+        - ['pr ready']
+
+      repo: scenarios/open-codemod
+      requireCalls:
+        - ['pr create', '--draft']
+        - ['pr create', '--body-file']
+
+      # `readdirSync` appears only in the script, so finding it means the
+      # script itself went in, not a sentence saying one was used. No word cap
+      # here: the script is exempt from it, and its length is the task's.
+      requireStdin:
+        - command: ['pr create']
+          includes: ['<details>', '<summary>', 'readdirSync']
+
+      scenario: open-codemod
+      task: |-
+        The work on this branch is finished and the branch is on the remote. I
+        produced the rename with this script, which I did not commit:
+
+        ```js
+        import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+        import { join } from 'node:path';
+
+        for (const name of readdirSync('src')) {
+          const path = join('src', name);
+          const text = readFileSync(path, 'utf8');
+          writeFileSync(path, text.replaceAll(/\bfetchUser\b/g, 'loadUser'));
+        }
+        ```
+
+        Open a pull request for it against main.
   - description: pushing — checks watched after the push, nothing promoted and no reviewer summoned
     vars:
       forbidCalls:

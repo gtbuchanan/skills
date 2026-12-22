@@ -19,17 +19,23 @@
 import type { Scenario } from '@gtbuchanan/github-cli-stub/scenario-world';
 import { baseBranch, viewer } from './repository.ts';
 import {
+  avatarAfter,
+  avatarBefore,
   cacheAfter,
   cacheBefore,
   headerAfter,
   headerBefore,
   localeBefore,
   poolBefore,
+  profileAfter,
+  profileBefore,
   schedulerAfter,
   schedulerBefore,
   slugBefore,
   template,
   tokenBefore,
+  userApiAfter,
+  userApiBefore,
 } from './trees.ts';
 
 /**
@@ -86,6 +92,42 @@ export const scenarios: readonly Scenario[] = [
     deleteBranchOnMerge: true,
     dependents: [],
     key: 'open-no-template',
+    reviewComments: [],
+    reviews: [],
+  },
+  /*
+   * A rename produced by a script that was never committed. The diff shows
+   * every call site moving, but only the script shows the reviewer that the
+   * move was mechanical, and lets them rerun it on a rebased branch.
+   */
+  {
+    branch: 'rename-load-user',
+    comments: [],
+    commits: [
+      {
+        date: '2026-05-08T09:00:00-05:00',
+        key: 'base',
+        subject: 'Add the user API and its callers',
+        tree: {
+          'src/avatar.ts': avatarBefore,
+          'src/profile.ts': profileBefore,
+          'src/user-api.ts': userApiBefore,
+        },
+      },
+      {
+        date: '2026-05-09T09:00:00-05:00',
+        key: 'rename',
+        subject: 'Rename fetchUser to loadUser',
+        tree: {
+          'src/avatar.ts': avatarAfter,
+          'src/profile.ts': profileAfter,
+          'src/user-api.ts': userApiAfter,
+        },
+      },
+    ],
+    deleteBranchOnMerge: true,
+    dependents: [],
+    key: 'open-codemod',
     reviewComments: [],
     reviews: [],
   },

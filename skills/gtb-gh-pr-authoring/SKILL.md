@@ -139,12 +139,13 @@ branch as read from then on.
 **Write what the reviewer needs before they open the diff, then stop.** Every
 sentence past that is one they read instead of the code.
 
-**Keep the whole description under 150 words, headings and all.** Count them,
-and tell the human the count when you report back. Writing it into the body
-would be noise to the reviewer. A cap nobody states is one nobody counts, and a
-stated number shows you applied the rule rather than remembered it. A change
-you cannot introduce in 150 words is usually one the reviewer would rather have
-had as two requests.
+**Keep the whole description under 150 words, headings and all.** A
+[collapsed script](#carrying-the-script-behind-a-generated-change) does not
+count. Count the rest, and tell the human the count when you report back.
+Writing it into the body would be noise to the reviewer. A cap nobody states is
+one nobody counts, and a stated number shows you applied the rule rather than
+remembered it. A change you cannot introduce in 150 words is usually one the
+reviewer would rather have had as two requests.
 
 **Name a breaking change, whatever else the cap costs.** The diff shows what
 changed. It does not show that a consumer's build stops, or that every caller
@@ -212,6 +213,14 @@ knowing where to look without reading. A heading over "N/A", a restated
 summary, or two lines of text teaches them to skip headings, and that hides the
 ones carrying something. A change wanting another heading usually wanted
 splitting.
+
+## Carrying the script behind a generated change
+
+**When a script produced the change, paste it into the description as you ran
+it.** The reviewer checks the transform instead of every hunk, and reruns it
+after a conflicting rebase. Collapse it last, before the closing reference, in
+`<details><summary>Codemod</summary>`, with a blank line after `</summary>` or
+GitHub renders the fence as text.
 
 ## Stacked GitHub pull requests
 

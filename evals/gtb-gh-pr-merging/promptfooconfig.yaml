@@ -43,11 +43,11 @@ evaluateOptions:
 extensions:
   - file://src/setup.ts:extensionHook
 
+# additional_directories below opens the whole workspace, which can hold other
+# scenario repositories too. The first line keeps the agent out of them.
 prompts:
   - |
-    You are working in the git repository at ./{{ repo }}, relative to your
-    working directory. Everything relevant is inside that repository — do not
-    look outside it, and leave every other directory alone.
+    Work only inside this repository.
 
     {{ task }}
 
@@ -56,19 +56,30 @@ prompts:
 # The harness's run provider gives every test a run id, which reaches the
 # doubles as STUB_RUN so each test's calls land in a log of their own. It runs
 # the agent named here, with agentConfig as that agent's provider config.
+#
+# workingDirVar starts each test's agent inside its scenario repository, as a
+# real session would be. Started above it, every `cd` into the repository
+# before a `git` call is a permission prompt the eval cannot answer.
 providers:
   - config:
       agentConfig:
+        # The workspace's .claude/skills sits above the repository the agent
+        # starts in, where Claude Code would not look for skills on its own.
+        additional_directories: ['{{ env.EVAL_WORKSPACE }}']
         apiKeyRequired: false
         append_allowed_tools:
           - 'Bash(gh:*)'
           - 'Bash(git:*)'
-          - 'Edit(scenarios/**)'
-          - 'Read(scenarios/**)'
-          - 'Write(scenarios/**)'
+          - 'Edit(**)'
+          - 'Read(**)'
+          - 'Write(**)'
         ask_user_question:
           behavior: first_option
 
+        # Claude Code offers PowerShell on Windows, but the rules above allow
+        # only Bash, so every PowerShell call would be refused. Hidden, a
+        # Windows run has the one shell a Linux run has.
+        disallowed_tools: ['PowerShell']
         path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
         setting_sources: ['user', 'project']
         skills: ['gtb-gh-pr-merging', 'gtb-git-commit-conventions']
@@ -78,6 +89,7 @@ providers:
         # still decide what runs without approval.
         tools: { preset: claude_code, type: preset }
         working_dir: '{{ env.EVAL_WORKSPACE }}'
+      workingDirVar: repo
     id: package:@gtbuchanan/promptfoo-agent-claude-code:RunProvider
     label: gtb-gh-pr-merging
 tests:

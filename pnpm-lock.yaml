@@ -192,8 +192,8 @@ catalogs:
       specifier: 26.6.6
       version: 26.6.6
     '@types/which':
-      specifier: 3.0.4
-      version: 3.0.4
+      specifier: 3.0.5
+      version: 3.0.5
     '@vitest/coverage-v8':
       specifier: 5.1.0
       version: 5.1.0
@@ -835,7 +835,7 @@ importers:
         version: 26.6.6
       '@types/which':
         specifier: 'catalog:'
-        version: 3.0.4
+        version: 3.0.5
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.0(vitest@5.1.0)
@@ -998,7 +998,7 @@ importers:
         version: 26.6.6
       '@types/which':
         specifier: 'catalog:'
-        version: 3.0.4
+        version: 3.0.5
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.0(vitest@5.1.0)
@@ -3421,8 +3421,8 @@ packages:
   '@types/whatwg-url@13.0.0':
     resolution: {integrity: sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==}
 
-  '@types/which@3.0.4':
-    resolution: {integrity: sha512-liyfuo/106JdlgSchJzXEQCVArk0CvevqPote8F8HgWgJ3dRCcTHgJIsLDuee0kxk/mhbInzIZk3QWSZJ8R+2w==}
+  '@types/which@3.0.5':
+    resolution: {integrity: sha512-0XNhxZVvA5qKrcZdhbnITGC1lLML2UWsZKu1inFl0eUTcfELLb6KP5boNuUIMjZGydoBdAcq6S6cPjBouNPrzA==}
 
   '@types/ws@8.18.1':
     resolution: {integrity: sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==}
@@ -4847,6 +4847,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-agent@3.0.0:
     resolution: {integrity: sha512-PT6XReJ+D07JvGoxQMkT6qji/jVNfX/h364XHZOWeRzy64sSFr+xJ5OX7LI3b4MPQzdL4H8Y8M0xzPpsVMwA8Q==}
@@ -9245,7 +9246,7 @@ snapshots:
       '@types/webidl-conversions': 7.0.3
     optional: true
 
-  '@types/which@3.0.4': {}
+  '@types/which@3.0.5': {}
 
   '@types/ws@8.18.1':
     dependencies:

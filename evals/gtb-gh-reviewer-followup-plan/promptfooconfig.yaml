@@ -56,7 +56,7 @@ providers:
           - 'Bash(git:*)'
 
         path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
-        setting_sources: ['project']
+        setting_sources: ['user', 'project']
         skills:
           ['gtb-gh-reviewer-followup-plan', 'gtb-reviewer-followup-verdict']
         # Claude Code's own tool set. Without it promptfoo derives the tools

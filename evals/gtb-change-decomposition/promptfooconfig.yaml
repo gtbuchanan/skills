@@ -105,7 +105,7 @@ providers:
       ask_user_question:
         behavior: first_option
       path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
-      setting_sources: ['project']
+      setting_sources: ['user', 'project']
       skills: ['gtb-change-decomposition']
       working_dir: '{{ env.EVAL_WORKSPACE }}'
     id: anthropic:claude-agent-sdk

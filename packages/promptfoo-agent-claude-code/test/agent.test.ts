@@ -31,7 +31,7 @@ const nestedWorkspace = (): Disposable & {
 
 test('keeps a parent directory\'s CLAUDE.md from the workspace', ({ expect }) => {
   using dirs = nestedWorkspace();
-  const files = claudeCode.workspaceFiles(dirs.workspace);
+  const files = claudeCode.homeFiles(dirs.workspace);
 
   expect(Object.keys(files)).toStrictEqual(['.claude/settings.json']);
 

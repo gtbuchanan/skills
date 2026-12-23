@@ -70,7 +70,7 @@ providers:
           behavior: first_option
 
         path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
-        setting_sources: ['project']
+        setting_sources: ['user', 'project']
         skills: ['gtb-gh-pr-merging', 'gtb-git-commit-conventions']
         # Claude Code's own tool set. Without it promptfoo derives the tools
         # from the allowlist, and a scoped rule such as Bash(gh:*) is no tool

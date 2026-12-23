@@ -72,7 +72,7 @@ providers:
         - 'Read(evals/gtb-reviewer-followup-verdict/fixtures/**)'
 
       path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
-      setting_sources: ['project']
+      setting_sources: ['user', 'project']
       skills: ['gtb-reviewer-followup-verdict']
       working_dir: '{{ env.EVAL_WORKSPACE }}'
     id: anthropic:claude-agent-sdk

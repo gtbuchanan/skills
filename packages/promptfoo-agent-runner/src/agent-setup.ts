@@ -60,13 +60,14 @@ export const authProblem = (auth: readonly AgentAuth[]): string | undefined => {
 };
 
 /**
- * Every file the agents need in `workspace`, as absolute path and content.
+ * Every file the agents need in their clean HOME to run in the workspace, as
+ * absolute path and content.
  */
-export const agentWorkspaceFiles = (
+export const agentHomeFiles = (
   agents: readonly EvalAgent[],
-  workspace: string,
+  dirs: { readonly home: string; readonly workspace: string },
 ): (readonly [string, string])[] =>
   agents.flatMap(agent =>
-    Object.entries(agent.workspaceFiles(workspace))
+    Object.entries(agent.homeFiles(dirs.workspace))
       .map(([file, content]): readonly [string, string] =>
-        [path.join(workspace, file), content]));
+        [path.join(dirs.home, file), content]));

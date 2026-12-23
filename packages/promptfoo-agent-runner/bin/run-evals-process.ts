@@ -38,7 +38,7 @@ import path from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import { resolveSkillsCli } from '@gtbuchanan/promptfoo-agent/skills-cli';
 import spawn from 'cross-spawn';
-import { agentAuth, agentWorkspaceFiles, authProblem, credentialsIn } from '#src/agent-setup.ts';
+import { agentAuth, agentHomeFiles, authProblem, credentialsIn } from '#src/agent-setup.ts';
 import { evalAgents } from '#src/agents.ts';
 import { beginEphemeralRun } from '#src/ephemeral-run.ts';
 import { buildEvalEnv } from '#src/eval-env.ts';
@@ -281,7 +281,10 @@ const populateWorkspace = (
     path.join(workspace, 'package.json'),
     '{ "name": "eval-workspace", "private": true }\n',
   );
-  for (const [file, content] of agentWorkspaceFiles(evalAgents, workspace)) {
+  const home = env['HOME'];
+  if (home === undefined) throw new Error('the isolated env carries no HOME');
+  const homeFiles = agentHomeFiles(evalAgents, { home, workspace });
+  for (const [file, content] of homeFiles) {
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(file, content);
   }

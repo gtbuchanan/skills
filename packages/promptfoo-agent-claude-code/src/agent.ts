@@ -43,7 +43,7 @@ export const claudeCode: EvalAgent = {
    * and the agent would otherwise load the developer's own CLAUDE.md from a
    * directory above it.
    */
-  workspaceFiles: workspace => ({
+  homeFiles: workspace => ({
     '.claude/settings.json':
       `${JSON.stringify({ claudeMdExcludes: workspaceInstructionExcludes(workspace) })}\n`,
   }),

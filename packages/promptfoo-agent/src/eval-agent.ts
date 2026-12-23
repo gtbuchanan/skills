@@ -75,8 +75,12 @@ export interface EvalAgent {
    */
   readonly gitBashVar: string;
   /**
-   * Files a fresh workspace needs before the agent runs in it, keyed by path
-   * relative to the workspace.
+   * Files the agent's clean HOME needs before it runs in `workspace`, keyed by
+   * path relative to that HOME.
+   * @remarks
+   * HOME rather than the workspace, because an agent started in a repository
+   * nested inside the workspace reads its project settings from that
+   * repository and never sees the workspace's.
    */
-  readonly workspaceFiles: (workspace: string) => Readonly<Record<string, string>>;
+  readonly homeFiles: (workspace: string) => Readonly<Record<string, string>>;
 }

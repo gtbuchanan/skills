@@ -59,7 +59,7 @@ providers:
           behavior: first_option
 
         path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
-        setting_sources: ['project']
+        setting_sources: ['user', 'project']
         skills:
           - 'gtb-gh-reviewer-followup'
           - 'gtb-gh-reviewer-followup-plan'

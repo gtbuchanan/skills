@@ -15,5 +15,5 @@ export const fakeAgent = (name: string): EvalAgent => ({
   runProviderId: `file://${name}/run-provider.ts`,
   runsProvider: id => id.startsWith(`${name}:`),
   withEnv: (config, env) => ({ ...config, injected: env }),
-  workspaceFiles: () => ({}),
+  homeFiles: () => ({}),
 });

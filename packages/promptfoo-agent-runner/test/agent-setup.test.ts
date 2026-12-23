@@ -3,7 +3,7 @@ import type { EvalAgent } from '@gtbuchanan/promptfoo-agent/eval-agent';
 import { test } from 'vitest';
 import {
   agentAuth,
-  agentWorkspaceFiles,
+  agentHomeFiles,
   authProblem,
   credentialsIn,
 } from '#src/agent-setup.ts';
@@ -27,7 +27,7 @@ const fakeAgent = (name: string): EvalAgent => ({
   runProviderId: `file://${name}/run-provider.ts`,
   runsProvider: () => false,
   withEnv: config => ({ ...config }),
-  workspaceFiles: workspace => ({
+  homeFiles: workspace => ({
     [`.${name}/settings.json`]: `settings for ${workspace}`,
   }),
 });
@@ -85,12 +85,13 @@ test('names the agent that has neither', ({ expect }) => {
   expect(authProblem(auth)).toBe('No auth: log in to Fake beta or set BETA_KEY.');
 });
 
-test('lays out every agent\'s files inside the workspace', ({ expect }) => {
+test('lays out every agent\'s files inside the home', ({ expect }) => {
   const workspace = path.join(path.sep, 'tmp', 'ws');
+  const dirs = { home, workspace };
 
-  expect(agentWorkspaceFiles([fakeAgent('alpha'), fakeAgent('beta')], workspace))
+  expect(agentHomeFiles([fakeAgent('alpha'), fakeAgent('beta')], dirs))
     .toStrictEqual([
-      [path.join(workspace, '.alpha', 'settings.json'), `settings for ${workspace}`],
-      [path.join(workspace, '.beta', 'settings.json'), `settings for ${workspace}`],
+      [path.join(home, '.alpha', 'settings.json'), `settings for ${workspace}`],
+      [path.join(home, '.beta', 'settings.json'), `settings for ${workspace}`],
     ]);
 });

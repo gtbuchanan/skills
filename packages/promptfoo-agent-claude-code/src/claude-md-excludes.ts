@@ -9,10 +9,11 @@
  * no regard for the clean HOME the run was given. An eval graded under the
  * developer's personal rules measures those rules as much as the skill.
  *
- * The runner hands the agent a `claudeMdExcludes` setting from the workspace's
- * own `.claude/settings.json` instead. The patterns are derived from the
- * workspace's path alone, so they also cover a file created there after the
- * workspace was minted, and nothing has to be looked for first.
+ * The runner hands the agent a `claudeMdExcludes` setting from the clean
+ * HOME's `.claude/settings.json` instead, which applies wherever in the
+ * workspace the agent starts. The patterns are derived from the workspace's
+ * path alone, so they also cover a file created there after the workspace was
+ * minted, and nothing has to be looked for first.
  */
 import { realpathSync } from 'node:fs';
 import path from 'node:path';

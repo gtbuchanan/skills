@@ -60,12 +60,58 @@ const fakeDeps = (
   };
 };
 
-const call = (prompt: string, context?: CallApiContextParams): Parameters<typeof callAsRun>[0] => ({
+const call = (
+  prompt: string,
+  context?: CallApiContextParams,
+  workingDirVar?: string,
+): Parameters<typeof callAsRun>[0] => ({
   agent,
   agentConfig: { skills: ['a'] },
   callOptions: undefined,
   context,
   prompt,
+  workingDirVar,
+});
+
+/**
+ * A test's context carrying `vars`.
+ */
+const withVars = (vars: Record<string, string>): CallApiContextParams => ({
+  prompt: { label: 'p', raw: 'go' },
+  vars,
+});
+
+test('starts the agent in the directory the named var gives', async ({ expect }) => {
+  const deps = fakeDeps(['run-1']);
+
+  await callAsRun(call('go', withVars({ repo: 'scenarios/open-draft' }), 'repo'), deps);
+
+  expect(deps.loaded[0]?.config).toMatchObject({ subdir: 'scenarios/open-draft' });
+});
+
+test('leaves the agent where it starts when no var is named', async ({ expect }) => {
+  const deps = fakeDeps(['run-1']);
+
+  await callAsRun(call('go', withVars({ repo: 'scenarios/open-draft' })), deps);
+
+  expect(deps.loaded[0]?.config).not.toHaveProperty('subdir');
+});
+
+test('refuses a test that lacks the named var', async ({ expect }) => {
+  const deps = fakeDeps(['run-1']);
+  const unset = call('go', withVars({}), 'repo');
+
+  await expect(callAsRun(unset, deps)).rejects.toThrow(/\brepo\b/v);
+});
+
+test('takes the named var from the suite\'s config', async ({ expect }) => {
+  const RunProvider = runProviderFor(agent);
+  const deps = fakeDeps(['run-1']);
+  const provider = new RunProvider({ config: { workingDirVar: 'repo' } }, deps);
+
+  await provider.callApi('go', withVars({ repo: 'scenarios/open-draft' }));
+
+  expect(deps.loaded[0]?.config).toMatchObject({ subdir: 'scenarios/open-draft' });
 });
 
 test('hands the agent\'s commands the run id through its own provider', async ({ expect }) => {

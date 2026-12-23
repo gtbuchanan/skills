@@ -34,6 +34,14 @@ export interface EvalAgent {
     env: Readonly<Record<string, string>>,
   ) => Record<string, unknown>;
   /**
+   * `config` for {@link providerId}, changed so the agent starts in
+   * `relative`, a directory below the one `config` already starts it in.
+   */
+  readonly withWorkingDir: (
+    config: Readonly<Record<string, unknown>>,
+    relative: string,
+  ) => Record<string, unknown>;
+  /**
    * The variable the agent's runtime sets on every command a tool runs for the
    * agent, and on none it runs for itself, such as probing git at startup. A
    * double answers a call without it and leaves it out of the run's log.

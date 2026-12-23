@@ -52,6 +52,21 @@ test('hands the agent an env on top of the config\'s own', ({ expect }) => {
   });
 });
 
+test('starts the agent below the config\'s working directory', ({ expect }) => {
+  const workspace = path.join(path.sep, 'tmp', 'ws');
+  const config = { skills: ['a'], working_dir: workspace };
+
+  expect(claudeCode.withWorkingDir(config, 'scenarios/open-draft')).toStrictEqual({
+    skills: ['a'],
+    working_dir: path.join(workspace, 'scenarios', 'open-draft'),
+  });
+});
+
+test('refuses a subdirectory of a config with no working directory', ({ expect }) => {
+  expect(() => claudeCode.withWorkingDir({ skills: ['a'] }, 'scenarios/open-draft'))
+    .toThrow(/working_dir/v);
+});
+
 test('hands the agent an env where the config had none', ({ expect }) => {
   expect(claudeCode.withEnv({ skills: ['a'] }, { STUB_RUN: 'new' })).toStrictEqual({
     env: { STUB_RUN: 'new' },

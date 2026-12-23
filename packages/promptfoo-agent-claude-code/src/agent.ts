@@ -1,3 +1,4 @@
+import path from 'node:path';
 import type { EvalAgent } from '@gtbuchanan/promptfoo-agent/eval-agent';
 import { workspaceInstructionExcludes } from './claude-md-excludes.ts';
 
@@ -38,6 +39,13 @@ export const claudeCode: EvalAgent = {
   runProviderId: 'package:@gtbuchanan/promptfoo-agent-claude-code:RunProvider',
   runsProvider: id => id.startsWith(providerId),
   withEnv: (config, env) => ({ ...config, env: { ...envOf(config), ...env } }),
+  withWorkingDir: (config, relative) => {
+    const { working_dir: base } = config;
+    if (typeof base !== 'string')
+      throw new TypeError('the agent config names no working_dir to start below');
+
+    return { ...config, working_dir: path.join(base, ...relative.split('/')) };
+  },
   /*
    * The workspace sits in the temp dir, inside the user profile on Windows,
    * and the agent would otherwise load the developer's own CLAUDE.md from a

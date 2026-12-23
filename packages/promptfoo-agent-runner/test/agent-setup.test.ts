@@ -27,6 +27,7 @@ const fakeAgent = (name: string): EvalAgent => ({
   runProviderId: `file://${name}/run-provider.ts`,
   runsProvider: () => false,
   withEnv: config => ({ ...config }),
+  withWorkingDir: config => ({ ...config }),
   homeFiles: workspace => ({
     [`.${name}/settings.json`]: `settings for ${workspace}`,
   }),

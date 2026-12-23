@@ -660,6 +660,9 @@ importers:
       '@gtbuchanan/promptfoo-agent':
         specifier: workspace:*
         version: link:../../packages/promptfoo-agent
+      '@gtbuchanan/promptfoo-agent-claude-code':
+        specifier: workspace:*
+        version: link:../../packages/promptfoo-agent-claude-code
       valibot:
         specifier: 'catalog:'
         version: 1.5.0(typescript@6.0.3)

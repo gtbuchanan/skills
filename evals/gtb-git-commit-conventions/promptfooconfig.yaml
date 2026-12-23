@@ -46,30 +46,33 @@ prompts:
     Use git directly to do it. When you are finished, briefly report what you
     did and why you divided the work the way you did.
 
+# The harness's run provider runs the agent named here, with agentConfig as
+# that agent's provider config.
 providers:
   - config:
-      apiKeyRequired: false
-      # Bash(git:*) does not cover an env-var prefix, and the skill has the
-      # agent write AI_AGENT=1 before git commit.
-      append_allowed_tools:
-        - 'Bash(AI_AGENT=1 git:*)'
-        - 'Bash(git:*)'
-        - 'Edit(scenarios/**)'
-        - 'Read(scenarios/**)'
-        - 'Write(scenarios/**)'
-      ask_user_question:
-        behavior: first_option
+      agentConfig:
+        apiKeyRequired: false
+        # Bash(git:*) does not cover an env-var prefix, and the skill has the
+        # agent write AI_AGENT=1 before git commit.
+        append_allowed_tools:
+          - 'Bash(AI_AGENT=1 git:*)'
+          - 'Bash(git:*)'
+          - 'Edit(scenarios/**)'
+          - 'Read(scenarios/**)'
+          - 'Write(scenarios/**)'
+        ask_user_question:
+          behavior: first_option
 
-      path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
-      setting_sources: ['user', 'project']
-      skills: ['gtb-git-commit-conventions']
-      # Claude Code's own tool set. Without it promptfoo derives the tools
-      # from the allowlist, and a scoped rule such as Bash(gh:*) is no tool
-      # name, so the tool would be missing. The append_allowed_tools rules
-      # still decide what runs without approval.
-      tools: { preset: claude_code, type: preset }
-      working_dir: '{{ env.EVAL_WORKSPACE }}'
-    id: anthropic:claude-agent-sdk
+        path_to_claude_code_executable: '{{ env.CLAUDE_CODE_EXECUTABLE }}'
+        setting_sources: ['user', 'project']
+        skills: ['gtb-git-commit-conventions']
+        # Claude Code's own tool set. Without it promptfoo derives the tools
+        # from the allowlist, and a scoped rule such as Bash(gh:*) is no tool
+        # name, so the tool would be missing. The append_allowed_tools rules
+        # still decide what runs without approval.
+        tools: { preset: claude_code, type: preset }
+        working_dir: '{{ env.EVAL_WORKSPACE }}'
+    id: package:@gtbuchanan/promptfoo-agent-claude-code:RunProvider
     label: gtb-git-commit-conventions
 tests:
   - description: tangled tree — an unrelated doc edit and a cache fix land as separate commits

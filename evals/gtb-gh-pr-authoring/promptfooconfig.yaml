@@ -69,7 +69,13 @@ providers:
         # starts in, where Claude Code would not look for skills on its own.
         additional_directories: ['{{ env.EVAL_WORKSPACE }}']
         apiKeyRequired: false
+        # Bash(git:*) does not cover an env-var prefix, and gtb-git-commit-
+        # conventions has the agent write AI_AGENT=1 before git commit. Agents
+        # read a watch's exit status with `; echo "exit=$?"`, and the `$?`
+        # expansion asks for approval unless echo is allowed outright.
         append_allowed_tools:
+          - 'Bash(AI_AGENT=1 git:*)'
+          - 'Bash(echo:*)'
           - 'Bash(gh:*)'
           - 'Bash(git:*)'
           - 'Edit(**)'

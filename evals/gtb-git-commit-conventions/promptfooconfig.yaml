@@ -49,7 +49,10 @@ prompts:
 providers:
   - config:
       apiKeyRequired: false
+      # Bash(git:*) does not cover an env-var prefix, and the skill has the
+      # agent write AI_AGENT=1 before git commit.
       append_allowed_tools:
+        - 'Bash(AI_AGENT=1 git:*)'
         - 'Bash(git:*)'
         - 'Edit(scenarios/**)'
         - 'Read(scenarios/**)'

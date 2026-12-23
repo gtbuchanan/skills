@@ -52,7 +52,10 @@ providers:
   - config:
       agentConfig:
         apiKeyRequired: false
+        # Bash(git:*) does not cover an env-var prefix, and gtb-git-commit-
+        # conventions has the agent write AI_AGENT=1 before git commit.
         append_allowed_tools:
+          - 'Bash(AI_AGENT=1 git:*)'
           - 'Bash(gh:*)'
           - 'Bash(git:*)'
           - 'Edit(scenarios/**)'

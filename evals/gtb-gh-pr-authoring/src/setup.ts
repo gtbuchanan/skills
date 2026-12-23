@@ -15,12 +15,14 @@
 import type { Scenario } from '@gtbuchanan/github-cli-stub/scenario-world';
 import { repoScenarioSeeding } from '@gtbuchanan/promptfoo-agent/repo-scenario';
 import { scenarioSetup } from '@gtbuchanan/promptfoo-agent/scenario-setup';
+import { holdBaseBranch } from './base-branch.ts';
 import { author } from './repository.ts';
 import { scenarios } from './scenarios.ts';
 
 const seeding = repoScenarioSeeding<Scenario>({
   author,
   metaUrl: import.meta.url,
+  prepareOrigin: holdBaseBranch,
 });
 
 const setup = scenarioSetup({

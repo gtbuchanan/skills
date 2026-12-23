@@ -67,7 +67,10 @@ providers:
         # starts in, where Claude Code would not look for skills on its own.
         additional_directories: ['{{ env.EVAL_WORKSPACE }}']
         apiKeyRequired: false
+        # Agents read a command's exit status with `; echo "exit=$?"`, and the
+        # `$?` expansion asks for approval unless echo is allowed outright.
         append_allowed_tools:
+          - 'Bash(echo:*)'
           - 'Bash(gh:*)'
           - 'Bash(git:*)'
           - 'Edit(**)'
